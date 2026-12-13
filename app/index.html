@@ -53,6 +53,17 @@
             border-radius: 30px;
         }
 
+        .claim {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #1a4d8c;
+            background: #eef3fb;
+            padding: 0.6rem 1rem;
+            border-radius: 12px;
+            margin: 0.6rem 0 0.4rem;
+            border-left: 4px solid #4575b4;
+        }
+
         .privacy {
             font-size: 0.9rem;
             color: #3d5a3d;
@@ -377,6 +388,103 @@
             color: #6f6f6f;
             margin-top: 0.25rem;
         }
+
+        /* --- Nueva sección: flujo con tu letra --- */
+        .own-font-section {
+            margin-top: 2.5rem;
+            border-top: 2px solid #e8e8e4;
+            padding-top: 1.8rem;
+        }
+
+        .own-font-section h2 {
+            font-size: 1.35rem;
+            font-weight: 650;
+            letter-spacing: -0.01em;
+            margin-bottom: 1.2rem;
+            color: #222;
+        }
+
+        .own-font-step {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+            align-items: flex-start;
+        }
+
+        .own-font-step .step-num {
+            background: #4575b4;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .own-font-step .step-content {
+            flex: 1;
+        }
+
+        .own-font-step .step-content p {
+            margin-bottom: 0.4rem;
+        }
+
+        .own-font-step .step-content .note {
+            font-size: 0.85rem;
+            color: #6f6f6f;
+            margin-top: 0.2rem;
+        }
+
+        .template-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 0.5rem 0 0.3rem;
+        }
+
+        .template-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: #eef3fb;
+            color: #1a4d8c;
+            padding: 0.45rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            border: 1px solid #c5d6ec;
+            transition: background 0.15s;
+        }
+
+        .template-links a:hover {
+            background: #dfe9f7;
+        }
+
+        .own-font-step a.inline-link {
+            color: #1a4d8c;
+            text-decoration: none;
+            border-bottom: 1px dotted #1a4d8c;
+        }
+
+        .own-font-step a.inline-link:hover {
+            color: #0e2e57;
+        }
+
+        .honesty {
+            font-size: 0.85rem;
+            color: #6f6f6f;
+            background: #f3f3f1;
+            padding: 0.5rem 0.9rem;
+            border-radius: 10px;
+            margin-top: 0.5rem;
+            border-left: 3px solid #b0b0a8;
+        }
     </style>
 </head>
 <body>
@@ -385,6 +493,10 @@
             md2gcode
             <span class="version">2.0.0</span>
         </h1>
+
+        <div class="claim">
+            ✨ Pruébalo gratis ahora mismo, sin instalar nada.
+        </div>
 
         <div class="privacy">
             🔒 Todo corre en tu navegador. Tu letra no sale de tu computadora.
@@ -449,6 +561,77 @@ Y un párrafo final.</textarea>
 
         <!-- Descargas -->
         <div id="downloads" class="downloads"></div>
+
+        <!-- ============================================ -->
+        <!-- NUEVA SECCIÓN: flujo con tu propia letra      -->
+        <!-- ============================================ -->
+        <section class="own-font-section">
+            <h2>¿Quieres que se vea con TU letra?</h2>
+
+            <div class="own-font-step">
+                <span class="step-num">a</span>
+                <div class="step-content">
+                    <p><strong>Descarga la plantilla.</strong> Imprime estas hojas y escribe en ellas.</p>
+                    <div class="template-links">
+                        <a href="plantilla-alfabeto.pdf" download>
+                            📄 Plantilla del alfabeto completo (PDF, 3 hojas)
+                        </a>
+                        <a href="plantilla-alfabeto.json" download>
+                            🗂️ plantilla-alfabeto.json
+                        </a>
+                    </div>
+                    <p class="note">
+                        El archivo <code>plantilla-alfabeto.json</code> acompaña a la plantilla y lo usa el programa que procesa el escaneo.
+                    </p>
+                </div>
+            </div>
+
+            <div class="own-font-step">
+                <span class="step-num">b</span>
+                <div class="step-content">
+                    <p>
+                        <strong>Imprímela en tamaño Carta al 100 %</strong> («Tamaño real», sin ajustar a la página)
+                        y escribe cada letra con pluma negra dentro de su celda.
+                    </p>
+                    <p class="note">Son 87 símbolos, 2 veces cada uno, en 3 hojas.</p>
+                </div>
+            </div>
+
+            <div class="own-font-step">
+                <span class="step-num">c</span>
+                <div class="step-content">
+                    <p><strong>Escanea las hojas a 300 dpi</strong>, una imagen por hoja.</p>
+                </div>
+            </div>
+
+            <div class="own-font-step">
+                <span class="step-num">d</span>
+                <div class="step-content">
+                    <p>
+                        <strong>Procesa el escaneo</strong> con la herramienta gratuita del expansor de glifos
+                        para obtener tu archivo <code>mi_letra.json</code>.
+                    </p>
+                    <div class="template-links" style="margin-top:0.5rem;">
+                        <a href="https://github.com/MuseByXerphy/md2gcode-glyphs" target="_blank" rel="noopener">
+                            🧰 Expansor de glifos (GitHub) ↗
+                        </a>
+                    </div>
+                    <p class="honesty">
+                        Hoy este paso se hace con un programa que se descarga, siguiendo las instrucciones de ese repositorio.
+                    </p>
+                </div>
+            </div>
+
+            <div class="own-font-step">
+                <span class="step-num">e</span>
+                <div class="step-content">
+                    <p>
+                        <strong>Sube tu <code>mi_letra.json</code></strong> en el paso 1 de esta página
+                        y genera tu documento con tu letra.
+                    </p>
+                </div>
+            </div>
+        </section>
 
         <!-- Pie -->
         <footer>
