@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyectos abiertos: md2gcode, puente ESP32-plotter y expansor de glifos</title>
+<meta name="description" content="Descarga y usa md2gcode (Markdown a PDF con tu letra y G-code para plotter casero), el puente ESP32 a Arduino GRBL por MQTT y el expansor de glifos. Enlaces de descarga e instrucciones paso a paso para cualquier persona.">
+<meta name="keywords" content="md2gcode, Markdown, G-code, plotter, ESP32, GRBL, MQTT, Arduino, letra manuscrita, PDF, glifos, código abierto">
+<meta property="og:title" content="Proyectos abiertos: md2gcode, puente ESP32-plotter y expansor de glifos">
+<meta property="og:description" content="Repositorios públicos con enlaces de descarga e instrucciones para que cualquier persona los utilice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://musebyxerphy.github.io/">
+<link rel="canonical" href="https://musebyxerphy.github.io/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Proyectos abiertos de MuseByXerphy",
+  "itemListElement": [
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 1,
+      "name": "md2gcode",
+      "description": "Convierte Markdown en PDF con tu propia letra manuscrita y en G-code para plotter casero, con reglado de hojas de libreta, ecuaciones y registro de impresión 1:1.",
+      "codeRepository": "https://github.com/MuseByXerphy/md2gcode",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 2,
+      "name": "esp32-plotter-bridge",
+      "description": "Puente ESP32 a Arduino UNO con GRBL 1.1 por MQTT, con panel web con token y portal cautivo, para mandar G-code a un plotter casero por internet.",
+      "codeRepository": "https://github.com/MuseByXerphy/esp32-plotter-bridge",
+      "programmingLanguage": "C++"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 3,
+      "name": "md2gcode-glyphs",
+      "description": "Expansor de glifos para md2gcode: plantilla para escribir símbolos a mano, vectorizador del escaneo y fusionador para ampliar tu fuente manuscrita.",
+      "codeRepository": "https://github.com/MuseByXerphy/md2gcode-glyphs",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT"
+    }
+  ]
+}
+</script>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; margin: 0; color: #1a1a1a; background: #fff; }
+  main { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; }
+  h2 { font-size: 1.3rem; margin-top: 2.2rem; border-top: 1px solid #ddd; padding-top: 1.4rem; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+  pre { background: #f4f4f4; padding: 0.8rem 1rem; border-radius: 6px; overflow-x: auto; }
+  .descarga { display: inline-block; margin: 0.3rem 0.6rem 0.3rem 0; padding: 0.45rem 0.9rem; border: 1px solid #1a1a1a; border-radius: 6px; color: #1a1a1a; text-decoration: none; font-weight: 600; }
+  .descarga:hover { background: #1a1a1a; color: #fff; }
+  .aviso { background: #fff8e1; border-left: 4px solid #e0a800; padding: 0.7rem 1rem; border-radius: 0 6px 6px 0; }
+  footer { margin-top: 3rem; color: #555; font-size: 0.92rem; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8e8e8; background: #141414; }
+    h2 { border-top-color: #333; }
+    pre { background: #222; }
+    .descarga { border-color: #e8e8e8; color: #e8e8e8; }
+    .descarga:hover { background: #e8e8e8; color: #141414; }
+    .aviso { background: #2a230f; }
+    footer { color: #aaa; }
+    a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Proyectos abiertos: md2gcode, puente ESP32-plotter y expansor de glifos</h1>
+<p>Estos tres repositorios son públicos. Cualquier persona con acceso a esta página puede descargarlos y utilizarlos: cada proyecto trae su enlace de descarga, el comando para clonarlo y las instrucciones básicas de uso. La documentación completa vive en el README de cada repositorio.</p>
+
+<h2>md2gcode — Markdown a PDF con tu letra y G-code</h2>
+<p>Convierte un documento Markdown en un PDF escrito con tu propia letra manuscrita (desde un archivo <code>mi_letra.json</code> con tus glifos escaneados) y en G-code para un plotter casero. Incluye reglado para hojas de libreta (cuadriculada, raya simple y doble raya), ecuaciones en el documento con tu letra, y registro de impresión 1:1 escáner–impresora.</p>
+<p>
+<a class="descarga" href="https://github.com/MuseByXerphy/md2gcode/archive/refs/heads/main.zip">Descargar md2gcode (ZIP)</a>
+<a class="descarga" href="https://github.com/MuseByXerphy/md2gcode">Ver el repositorio</a>
+</p>
+<p>O clónalo con Git:</p>
+<pre>git clone https://github.com/MuseByXerphy/md2gcode.git</pre>
+<h3>Cómo se usa</h3>
+<p>Requisitos: Python 3.12 o mayor.</p>
+<pre>python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt</pre>
+<ol>
+<li>Escribe tu documento en Markdown, por ejemplo <code>entrada.md</code>.</li>
+<li>Genera el PDF con tu letra: <code>python -m md2gcode.cli_realista entrada.md</code></li>
+<li>Si vas a imprimir en hoja Carta por ambas caras, genera las páginas impares y pares: <code>python -m md2gcode.cli_carta out/entrada.pdf -o out/entrada_carta.pdf</code></li>
+<li>Imprime en Carta al <strong>100&nbsp;% (tamaño real)</strong>, nunca con «ajustar a página»: cualquier escala rompe el registro con la hoja.</li>
+<li>Para G-code directo: <code>python -m md2gcode entrada.md</code></li>
+</ol>
+<p>Necesitas tu propio <code>mi_letra.json</code> con tu letra; sin él, el programa cae a una fuente sans con aviso. Tu letra es dato personal: no la subas a ningún repositorio. Licencia MIT.</p>
+
+<h2>esp32-plotter-bridge — puente ESP32 a GRBL por MQTT</h2>
+<p>Puente para mandar G-code desde un servidor por internet hasta el Arduino UNO con GRBL 1.1 de un plotter casero, pasando por una ESP32: servidor → MQTT → ESP32 → Serial2 (115200) → Arduino UNO. Trae panel web con token por dispositivo, portal cautivo para configurar el WiFi y un remitente en Python (<code>enviar_gcode.py</code>).</p>
+<p>
+<a class="descarga" href="https://github.com/MuseByXerphy/esp32-plotter-bridge/archive/refs/heads/main.zip">Descargar el puente (ZIP)</a>
+<a class="descarga" href="https://github.com/MuseByXerphy/esp32-plotter-bridge">Ver el repositorio</a>
+</p>
+<p>O clónalo con Git:</p>
+<pre>git clone https://github.com/MuseByXerphy/esp32-plotter-bridge.git</pre>
+<h3>Cómo se usa</h3>
+<ol>
+<li>Abre <code>esp32_plotter_bridge/esp32_plotter_bridge.ino</code> en el Arduino IDE con el core de ESP32 y las librerías PubSubClient y ArduinoJson.</li>
+<li>Configura tu broker MQTT privado en el sketch (<code>MQTT_BROKER</code> viene vacío a propósito: no se usa ningún broker público; usa usuario/clave y TLS).</li>
+<li>Flashea la ESP32. Al primer arranque imprime por el monitor serie el token del panel y la clave del punto de acceso; guárdalos.</li>
+<li>Conecta la ESP32 a tu WiFi desde el portal cautivo y entra al panel web con el token.</li>
+<li>Envía un trabajo con <code>enviar_gcode.py</code> desde tu computadora o servidor.</li>
+</ol>
+<p class="aviso"><strong>Advertencia:</strong> el firmware está verificado por compilación y pruebas automáticas, y es apto solo para pruebas reales supervisadas <strong>sin pluma</strong>. No es apto para uso desatendido. Verifica tu paro físico antes de cualquier prueba con la máquina encendida.</p>
+
+<h2>md2gcode-glyphs — expansor de glifos</h2>
+<p>Añade símbolos nuevos a tu letra de md2gcode (griegas, matemáticas, flechas, <code>$</code>, <code>_</code>, <code>/</code>, <code>#</code>): genera la plantilla para escribirlos a mano, vectoriza el escaneo y fusiona los glifos nuevos en tu <code>mi_letra.json</code>.</p>
+<p>
+<a class="descarga" href="https://github.com/MuseByXerphy/md2gcode-glyphs/archive/refs/heads/main.zip">Descargar el expansor (ZIP)</a>
+<a class="descarga" href="https://github.com/MuseByXerphy/md2gcode-glyphs">Ver el repositorio</a>
+</p>
+<p>O clónalo con Git:</p>
+<pre>git clone https://github.com/MuseByXerphy/md2gcode-glyphs.git</pre>
+<h3>Cómo se usa</h3>
+<p>Requisitos: Python 3.12 o mayor.</p>
+<pre>python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt</pre>
+<ol>
+<li><code>generar_plantilla.py</code> genera la plantilla (PDF + JSON) con la rejilla para escribir.</li>
+<li>Imprime la plantilla, escribe los glifos a mano con pluma negra y escanea a 300 DPI.</li>
+<li><code>vectorizar_simbolos.py</code> convierte el escaneo en glifos nuevos con vista previa.</li>
+<li>Revisa la vista previa y corrige si hace falta.</li>
+<li><code>fusionar_glifos.py</code> fusiona los glifos en tu <code>mi_letra.json</code> (con copia de respaldo).</li>
+<li>Prueba con md2gcode un texto con los símbolos nuevos.</li>
+</ol>
+<p>Licencia MIT.</p>
+
+<footer>
+<p>Repositorios públicos de <a href="https://github.com/MuseByXerphy">MuseByXerphy en GitHub</a>. Cualquier persona puede descargarlos y usarlos desde esta página; la documentación completa está en el README de cada repositorio.</p>
+</footer>
+</main>
+</body>
+</html>
