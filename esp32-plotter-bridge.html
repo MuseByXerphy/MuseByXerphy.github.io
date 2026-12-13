@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puente ESP32-plotter: qué hace, cómo funciona y cómo descargarlo</title>
+<meta name="description" content="Puente ESP32 a Arduino UNO con GRBL 1.1 por MQTT: manda G-code a tu plotter casero por internet, con panel web con token. Qué hace, cómo funciona, qué necesitas y cómo descargarlo gratis.">
+<meta name="keywords" content="ESP32, plotter, GRBL, MQTT, Arduino UNO, G-code, CNC Shield, panel web">
+<link rel="canonical" href="https://musebyxerphy.github.io/esp32-plotter-bridge.html">
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; margin: 0; color: #1a1a1a; background: #fff; }
+  main { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; }
+  h2 { font-size: 1.3rem; margin-top: 2.2rem; border-top: 1px solid #ddd; padding-top: 1.4rem; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+  pre { background: #f4f4f4; padding: 0.8rem 1rem; border-radius: 6px; overflow-x: auto; }
+  .descarga { display: inline-block; margin: 0.3rem 0.6rem 0.3rem 0; padding: 0.45rem 0.9rem; border: 1px solid #1a1a1a; border-radius: 6px; color: #1a1a1a; text-decoration: none; font-weight: 600; }
+  .descarga:hover { background: #1a1a1a; color: #fff; }
+  .aviso { background: #fff8e1; border-left: 4px solid #e0a800; padding: 0.7rem 1rem; border-radius: 0 6px 6px 0; }
+  footer { margin-top: 3rem; color: #555; font-size: 0.92rem; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8e8e8; background: #141414; }
+    h2 { border-top-color: #333; }
+    pre { background: #222; }
+    .descarga { border-color: #e8e8e8; color: #e8e8e8; }
+    .descarga:hover { background: #e8e8e8; color: #141414; }
+    .aviso { background: #2a230f; }
+    footer { color: #aaa; }
+    a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">← Todos los proyectos</a></p>
+<h1>Puente ESP32-plotter: tu plotter, por internet</h1>
+<p><strong>Qué hace, directo:</strong> manda G-code a tu plotter casero por internet. Tu computadora o servidor publica el trabajo en un broker MQTT, la ESP32 lo recibe por WiFi y lo reenvía por cable serie al Arduino UNO con GRBL que mueve los motores. Sin estar junto a la máquina y sin cable USB.</p>
+<p>
+<a class="descarga" href="https://github.com/MuseByXerphy/esp32-plotter-bridge/archive/refs/heads/main.zip" data-goatcounter-click="descarga-esp32-plotter-bridge">Descargar el puente (ZIP)</a>
+<a class="descarga" href="https://github.com/MuseByXerphy/esp32-plotter-bridge">Ver el repositorio</a>
+</p>
+<p>Sin cuenta de GitHub: presionas «Descargar», se baja un ZIP, lo abres con doble clic y dentro viene todo.</p>
+
+<p class="aviso"><strong>Advertencia, antes que nada:</strong> el firmware es apto solo para pruebas reales supervisadas <strong>sin pluma</strong>. No es apto para uso desatendido y aún no está probado en hardware real. Verifica el paro físico de tu máquina antes de cualquier prueba.</p>
+
+<h2>El problema que resuelve</h2>
+<p>Un plotter con GRBL normalmente se controla por USB: la computadora tiene que estar junto a la máquina, con el cable conectado, durante todo el trabajo. Si el plotter está en tu casa y tú estás en la escuela o en otro cuarto, no hay forma de mandarle un trabajo ni de saber si terminó.</p>
+<p>El puente pone una ESP32 entre internet y el Arduino. La ESP32 se conecta a tu WiFi, escucha un broker MQTT privado y hace de intermediario: recibe el G-code línea por línea, lo pasa al Arduino, espera su confirmación y reporta el avance. Tú mandas el trabajo desde donde estés.</p>
+
+<h2>Cómo funciona, paso a paso</h2>
+<ol>
+<li><strong>Primer arranque.</strong> Subes el sketch a la ESP32. Al arrancar imprime una sola vez por el monitor serie el token del panel y la clave de su punto de acceso: anótalos, sin ellos no entras.</li>
+<li><strong>Configuras tu WiFi.</strong> La ESP32 crea la red <code>Plotter-ESP32</code>; te conectas, abres <code>http://192.168.4.1</code> y pones tu WiFi. Ya conectada, el panel queda en <code>http://plotter-esp32.local</code>.</li>
+<li><strong>Configuras tu broker MQTT.</strong> El broker viene vacío a propósito: cada quien usa el suyo, privado, con usuario, clave y TLS. Nada de brokers públicos para uso real.</li>
+<li><strong>Envías el trabajo</strong> con <code>enviar_gcode.py</code> desde tu computadora o servidor. Antes de enviar comprueba el estado del puente; si el puente se reinicia a mitad del trabajo, el remitente aborta en vez de reenviar desde cero y duplicar trazos.</li>
+<li><strong>La ESP32 controla el flujo.</strong> Reenvía cada línea al Arduino por Serial2 a 115200, espera el <code>ok</code> de GRBL, y reporta avance, errores y alarmas. Pausa, reanudar y reset se encolan y se procesan en orden desde el panel.</li>
+</ol>
+
+<h2>Lo que trae</h2>
+<ul>
+<li><strong>Panel web con token</strong> por dispositivo: sin token no se cambia el WiFi ni se controla el plotter desde la red.</li>
+<li><strong>Portal cautivo</strong> para configurar el WiFi sin tocar código.</li>
+<li><strong>Estado completo por API</strong> (<code>/api/status</code>): WiFi, MQTT, GRBL listo o en alarma, avance del trabajo, último error.</li>
+<li><strong>Alarma que sobrevive al reinicio:</strong> si GRBL entra en alarma, la marca queda guardada y solo el Reset del operador la borra.</li>
+<li><strong>Endpoint para <a href="md2gcode.html">md2gcode</a></strong> (<code>/api/md2gcode</code>): el panel guarda los parámetros del documento para renderizarlo y mandarlo a trazar.</li>
+</ul>
+
+<h2>Qué necesitas</h2>
+<ul>
+<li>Una ESP32 (verifica tu módulo: en los WROVER, GPIO16/17 son de la PSRAM).</li>
+<li>Arduino UNO con GRBL 1.1 para servo de pluma (Grbl_Pen_Servo; el <code>.hex</code> listo viene en el repositorio) y CNC Shield V3.</li>
+<li>Conversor de niveles entre el UNO (5 V) y la ESP32 (3,3 V), con tierra común. Nunca 5 V directo a un GPIO de la ESP32.</li>
+<li>Tu propio broker MQTT privado con usuario, clave y TLS.</li>
+<li>Paro físico verificado en la máquina.</li>
+</ul>
+
+<h2>Límites, claros</h2>
+<ul>
+<li>Solo pruebas supervisadas sin pluma. No desatendido. No probado aún en hardware real.</li>
+<li>La clave WiFi se guarda en claro en la memoria de la ESP32.</li>
+<li>Si la ESP32 se reinicia a mitad de un trabajo, hay que revisar la máquina y empezar de nuevo: el trabajo no se guarda.</li>
+<li>La ESP32 no puede correr Tailscale: para entrar al panel desde fuera de casa hace falta un enrutador de subred en tu red.</li>
+</ul>
+
+<h2>Detalle técnico</h2>
+<p>Conexiones pin por pin, firmware del UNO, protocolo MQTT y límites completos están en el repositorio, pensados para programadores y para IA que visite el código: <a href="https://github.com/MuseByXerphy/esp32-plotter-bridge">github.com/MuseByXerphy/esp32-plotter-bridge</a>.</p>
+
+<footer>
+<p><a href="index.html">← Todos los proyectos</a> · <a href="https://github.com/MuseByXerphy">MuseByXerphy en GitHub</a></p>
+</footer>
+</main>
+<script data-goatcounter="https://musebyxerphy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

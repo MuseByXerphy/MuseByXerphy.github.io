@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>md2gcode: qué hace, cómo funciona y cómo descargarlo</title>
+<meta name="description" content="md2gcode convierte Markdown en un PDF con tu propia letra manuscrita y en G-code para plotter casero. Qué hace, cómo funciona paso a paso, qué necesitas y cómo descargarlo gratis.">
+<meta name="keywords" content="md2gcode, Markdown, letra manuscrita, PDF, G-code, plotter, tareas a mano, reglado, ecuaciones">
+<link rel="canonical" href="https://musebyxerphy.github.io/md2gcode.html">
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; margin: 0; color: #1a1a1a; background: #fff; }
+  main { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; }
+  h2 { font-size: 1.3rem; margin-top: 2.2rem; border-top: 1px solid #ddd; padding-top: 1.4rem; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+  pre { background: #f4f4f4; padding: 0.8rem 1rem; border-radius: 6px; overflow-x: auto; }
+  .descarga { display: inline-block; margin: 0.3rem 0.6rem 0.3rem 0; padding: 0.45rem 0.9rem; border: 1px solid #1a1a1a; border-radius: 6px; color: #1a1a1a; text-decoration: none; font-weight: 600; }
+  .descarga:hover { background: #1a1a1a; color: #fff; }
+  footer { margin-top: 3rem; color: #555; font-size: 0.92rem; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8e8e8; background: #141414; }
+    h2 { border-top-color: #333; }
+    pre { background: #222; }
+    .descarga { border-color: #e8e8e8; color: #e8e8e8; }
+    .descarga:hover { background: #e8e8e8; color: #141414; }
+    footer { color: #aaa; }
+    a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">← Todos los proyectos</a></p>
+<h1>md2gcode: tu documento, con tu letra</h1>
+<p><strong>Qué hace, directo:</strong> escribes un documento en Markdown (texto plano) y md2gcode lo convierte en un PDF escrito con tu propia letra manuscrita. También genera G-code para que un plotter casero lo trace con pluma sobre la hoja.</p>
+<p>
+<a class="descarga" href="https://github.com/MuseByXerphy/md2gcode/archive/refs/heads/main.zip" data-goatcounter-click="descarga-md2gcode">Descargar md2gcode (ZIP)</a>
+<a class="descarga" href="https://github.com/MuseByXerphy/md2gcode">Ver el repositorio</a>
+</p>
+<p>Sin cuenta de GitHub: presionas «Descargar», se baja un ZIP, lo abres con doble clic y dentro viene todo.</p>
+
+<h2>El problema que resuelve</h2>
+<p>Hay trabajos que se entregan escritos a mano. Escribirlos completos a mano tarda horas, y si te equivocas en una línea, repites la hoja. Imprimirlos con una tipografía de computadora se nota de inmediato: no es tu letra.</p>
+<p>md2gcode usa tu letra real, escaneada una vez, para componer el documento completo. Tú escribes el contenido en la computadora, rápido y corregible, y el resultado sale con tu letra, sobre los renglones de tu libreta.</p>
+
+<h2>Cómo funciona, paso a paso</h2>
+<ol>
+<li><strong>Tu letra en un archivo.</strong> Tu letra vive en <code>mi_letra.json</code>: cada letra y símbolo es un trazo vectorial sacado de tu escritura escaneada. Ese archivo es tuyo y no va en ningún repositorio.</li>
+<li><strong>Escribes el documento</strong> en Markdown: títulos, párrafos, listas, tablas, ecuaciones con <code>$...$</code>. Un párrafo <code>BLANCO16</code> reserva 16 mm vacíos para rellenar a mano después.</li>
+<li><strong>Generas el PDF con tu letra:</strong> <code>python -m md2gcode.cli_realista entrada.md</code>. El trazo tiene grosor variable y variación por letra, como al escribir con pluma.</li>
+<li><strong>Imprimes en tu hoja.</strong> Para hoja Carta por ambas caras: <code>python -m md2gcode.cli_carta out/entrada.pdf -o out/entrada_carta.pdf</code> genera páginas impares y pares. Imprimes al <strong>100&nbsp;% (tamaño real)</strong>, nunca «ajustar a página»: cualquier escala rompe la coincidencia con la hoja.</li>
+<li><strong>O lo traza el plotter.</strong> <code>python -m md2gcode entrada.md</code> genera el G-code para plotter casero.</li>
+</ol>
+
+<h2>Lo que sabe hacer además</h2>
+<ul>
+<li><strong>Reglado:</strong> detecta los renglones de tu libreta desde un escaneo (cuadriculada, raya simple o doble raya) y ancla cada línea de texto a un renglón físico. La letra cae sobre la raya, no flotando.</li>
+<li><strong>Ecuaciones con tu letra</strong> (opcional): fracciones, raíces, super y subíndices compuestos con tus glifos, dentro del documento, sin dejar huecos para rellenar a mano.</li>
+<li><strong>Registro 1:1 escáner–impresora</strong> (opcional): calibra la diferencia entre cómo escanea tu escáner y cómo imprime tu impresora, para que lo impreso caiga exactamente donde va sobre la hoja física.</li>
+<li><strong>Gráficas y campos por coordenadas:</strong> bloques <code>plot</code> para graficar funciones y bloques <code>coords</code> para rellenar formatos en posiciones exactas.</li>
+</ul>
+
+<h2>Qué necesitas</h2>
+<ul>
+<li>Python 3.12 o mayor.</li>
+<li>Tu archivo <code>mi_letra.json</code> con tu letra. Si te faltan símbolos, el <a href="md2gcode-glyphs.html">expansor de glifos</a> los añade.</li>
+<li>Una impresora, o un plotter casero si vas por G-code.</li>
+</ul>
+
+<h2>Límites, claros</h2>
+<ul>
+<li>Sin tu <code>mi_letra.json</code> no hay letra tuya: el programa cae a una fuente común y avisa.</li>
+<li>Negrita y cursiva no existen: se imprimen como texto plano.</li>
+<li>La impresión siempre al 100&nbsp;%. Si la impresora escala, el registro con la hoja se pierde.</li>
+<li>Tu letra es dato personal. No la subas a ningún repositorio.</li>
+</ul>
+
+<h2>Detalle técnico</h2>
+<p>Instalación, todas las opciones de los comandos y el formato de calibración están en el repositorio, pensados para programadores y para IA que visite el código: <a href="https://github.com/MuseByXerphy/md2gcode">github.com/MuseByXerphy/md2gcode</a>. Licencia MIT.</p>
+
+<footer>
+<p><a href="index.html">← Todos los proyectos</a> · <a href="https://github.com/MuseByXerphy">MuseByXerphy en GitHub</a></p>
+</footer>
+</main>
+<script data-goatcounter="https://musebyxerphy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

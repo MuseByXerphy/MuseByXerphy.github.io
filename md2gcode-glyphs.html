@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expansor de glifos: qué hace, cómo funciona y cómo descargarlo</title>
+<meta name="description" content="Añade símbolos nuevos a tu letra de md2gcode: griegas, matemáticas, flechas, $, _, /, #. Plantilla para escribir a mano, vectorizador del escaneo y fusionador. Cómo descargarlo gratis.">
+<meta name="keywords" content="glifos, letra manuscrita, md2gcode, símbolos, vectorizar, escaneo, mi_letra.json">
+<link rel="canonical" href="https://musebyxerphy.github.io/md2gcode-glyphs.html">
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; margin: 0; color: #1a1a1a; background: #fff; }
+  main { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; }
+  h2 { font-size: 1.3rem; margin-top: 2.2rem; border-top: 1px solid #ddd; padding-top: 1.4rem; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+  pre { background: #f4f4f4; padding: 0.8rem 1rem; border-radius: 6px; overflow-x: auto; }
+  .descarga { display: inline-block; margin: 0.3rem 0.6rem 0.3rem 0; padding: 0.45rem 0.9rem; border: 1px solid #1a1a1a; border-radius: 6px; color: #1a1a1a; text-decoration: none; font-weight: 600; }
+  .descarga:hover { background: #1a1a1a; color: #fff; }
+  footer { margin-top: 3rem; color: #555; font-size: 0.92rem; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8e8e8; background: #141414; }
+    h2 { border-top-color: #333; }
+    pre { background: #222; }
+    .descarga { border-color: #e8e8e8; color: #e8e8e8; }
+    .descarga:hover { background: #e8e8e8; color: #141414; }
+    footer { color: #aaa; }
+    a { color: #8ab4f8; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">← Todos los proyectos</a></p>
+<h1>Expansor de glifos: los símbolos que le faltan a tu letra</h1>
+<p><strong>Qué hace, directo:</strong> añade símbolos nuevos a tu archivo de letra <code>mi_letra.json</code> de <a href="md2gcode.html">md2gcode</a>: letras griegas, símbolos matemáticos, flechas, <code>$</code>, <code>_</code>, <code>/</code>, <code>#</code>. Los escribes a mano una vez, los escaneas, y quedan como parte de tu letra.</p>
+<p>
+<a class="descarga" href="https://github.com/MuseByXerphy/md2gcode-glyphs/archive/refs/heads/main.zip" data-goatcounter-click="descarga-md2gcode-glyphs">Descargar el expansor (ZIP)</a>
+<a class="descarga" href="https://github.com/MuseByXerphy/md2gcode-glyphs">Ver el repositorio</a>
+</p>
+<p>Sin cuenta de GitHub: presionas «Descargar», se baja un ZIP, lo abres con doble clic y dentro viene todo.</p>
+
+<h2>El problema que resuelve</h2>
+<p>Tu <code>mi_letra.json</code> solo tiene los caracteres que escribiste cuando creaste tu letra. En cuanto un documento necesita una <code>α</code>, una flecha o un <code>$</code>, ese símbolo no existe en tu letra y md2gcode no puede dibujarlo como tuyo.</p>
+<p>El expansor cierra ese hueco sin rehacer tu letra completa: escribes solo los símbolos que faltan, en una plantilla impresa, y el programa los convierte en trazos y los fusiona en tu archivo.</p>
+
+<h2>Cómo funciona, paso a paso</h2>
+<ol>
+<li><strong>Generas la plantilla</strong> con <code>generar_plantilla.py</code>: un PDF con la rejilla de casillas para los símbolos nuevos.</li>
+<li><strong>La imprimes y escribes</strong> cada símbolo a mano, con pluma negra, en su casilla.</li>
+<li><strong>Escaneas la hoja a 300 DPI.</strong></li>
+<li><strong>Vectorizas el escaneo</strong> con <code>vectorizar_simbolos.py</code>: convierte tu tinta en trazos y genera una vista previa para revisar.</li>
+<li><strong>Revisas la vista previa.</strong> Si un símbolo salió mal, lo corriges antes de fusionar. Este paso importa: lo que fusiones es lo que md2gcode va a dibujar siempre.</li>
+<li><strong>Fusionas</strong> con <code>fusionar_glifos.py</code>: los glifos nuevos entran a tu <code>mi_letra.json</code>, con copia de respaldo del archivo anterior.</li>
+<li><strong>Pruebas</strong> con md2gcode un texto con los símbolos nuevos.</li>
+</ol>
+
+<h2>Qué necesitas</h2>
+<ul>
+<li>Python 3.12 o mayor.</li>
+<li>Impresora para la plantilla, pluma negra y escáner (300 DPI).</li>
+<li>Tu <code>mi_letra.json</code> actual. Generar la plantilla y vectorizar no necesitan md2gcode; solo la prueba final.</li>
+</ul>
+
+<h2>Límites, claros</h2>
+<ul>
+<li>La calidad del glifo depende de tu escaneo: tinta débil o casillas mal alineadas dan trazos malos. Por eso la vista previa se revisa antes de fusionar.</li>
+<li>Tu letra es dato personal. El repositorio no trae la letra de nadie y la tuya no debe subirse a ningún repo.</li>
+</ul>
+
+<h2>Detalle técnico</h2>
+<p>Instalación, opciones de cada script y pruebas están en el repositorio, pensados para programadores y para IA que visite el código: <a href="https://github.com/MuseByXerphy/md2gcode-glyphs">github.com/MuseByXerphy/md2gcode-glyphs</a>. Licencia MIT.</p>
+
+<footer>
+<p><a href="index.html">← Todos los proyectos</a> · <a href="https://github.com/MuseByXerphy">MuseByXerphy en GitHub</a></p>
+</footer>
+</main>
+<script data-goatcounter="https://musebyxerphy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
