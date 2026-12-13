@@ -595,7 +595,19 @@ Y un párrafo final.</textarea>
                     setStatus("Instalando dependencias adicionales…", "loading");
                     await pyodide.loadPackage("micropip");
                     const micropip = pyodide.pyimport("micropip");
-                    await micropip.install(["reportlab", "mistune", "pypdf", "hershey-fonts"]);
+
+                    // NOTA: reportlab fijado a 4.2.5 porque exige pillow>=9.0.0,
+                    // compatible con pillow 10.2.0 que trae Pyodide v0.26.4.
+                    // Las últimas versiones de reportlab exigen pillow>=13.0.0,
+                    // incompatible con Pyodide v0.26.4.
+                    // mistune, pypdf y hershey-fonts no tienen restricciones
+                    // incompatibles con Python 3.12 / pillow 10.2.0.
+                    await micropip.install([
+                        "reportlab==4.2.5",
+                        "mistune",
+                        "pypdf",
+                        "hershey-fonts"
+                    ]);
 
                     // Descargar y descomprimir el paquete md2gcode
                     setStatus("Descargando el paquete md2gcode…", "loading");
