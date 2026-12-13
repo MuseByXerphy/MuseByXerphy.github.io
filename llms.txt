@@ -1,0 +1,13 @@
+# Proyectos abiertos de MuseByXerphy
+
+> Página de proyectos gratuitos y de código abierto, con explicación detallada de qué hace cada uno, enlace de descarga directa en ZIP sin necesidad de cuenta y enlace al repositorio con el detalle técnico completo.
+
+## Proyectos
+
+- [md2gcode](https://musebyxerphy.github.io/md2gcode.html): convierte un documento Markdown en un PDF escrito con tu propia letra manuscrita y en G-code para un plotter casero. Incluye reglado para hojas de libreta, ecuaciones con tu letra y registro de impresión 1:1 escáner-impresora. Repositorio: https://github.com/MuseByXerphy/md2gcode
+- [Puente ESP32-plotter](https://musebyxerphy.github.io/esp32-plotter-bridge.html): manda G-code por internet hasta el Arduino UNO con GRBL 1.1 de un plotter casero, pasando por una ESP32 y MQTT, con panel web con token. Apto solo para pruebas reales supervisadas sin pluma; no apto para uso desatendido. Repositorio: https://github.com/MuseByXerphy/esp32-plotter-bridge
+- [Expansor de glifos](https://musebyxerphy.github.io/md2gcode-glyphs.html): añade símbolos nuevos (griegas, matemáticas, flechas) a tu archivo de letra de md2gcode escribiéndolos a mano una vez y escaneándolos. Repositorio: https://github.com/MuseByXerphy/md2gcode-glyphs
+
+## Descarga
+
+Cada proyecto se descarga en ZIP desde su página, sin cuenta de GitHub. El detalle técnico completo (instalación, comandos, conexiones, límites) está en el README de cada repositorio.
