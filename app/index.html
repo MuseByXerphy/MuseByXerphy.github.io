@@ -730,8 +730,8 @@ if _output_format == "pdf":
 # Ejecutar conversión
 result_paths = convert(**kwargs)
 
-# Devolver las rutas como lista de strings
-result_paths
+# Devolver las rutas como strings (convert devuelve pathlib.Path)
+[str(p) for p in result_paths]
 `;
 
                     const resultProxy = await pyodide.runPythonAsync(pythonCode);
@@ -744,6 +744,8 @@ result_paths
                     }
 
                     // 4. Leer los archivos generados y crear descargas
+                    let addedCount = 0;
+                    const readErrors = [];
                     for (const path of paths) {
                         try {
                             const content = pyodide.FS.readFile(path);
@@ -752,9 +754,19 @@ result_paths
                             const mime = fileName.endsWith(".pdf") ? "application/pdf" : "text/plain";
                             const blob = new Blob([content], { type: mime });
                             addDownloadLink(fileName, blob);
+                            addedCount++;
                         } catch (readErr) {
                             console.error("Error leyendo " + path, readErr);
+                            readErrors.push(path + ": " + (readErr.message || String(readErr)));
                         }
+                    }
+
+                    if (readErrors.length > 0) {
+                        showError("Algunos archivos generados no se pudieron leer:\n" + readErrors.join("\n"));
+                    }
+
+                    if (addedCount === 0) {
+                        throw new Error("No se pudo crear ningún enlace de descarga. Revisa los errores mostrados arriba.");
                     }
 
                     setStatus("Listo. Descarga tus archivos abajo.", "ready");
