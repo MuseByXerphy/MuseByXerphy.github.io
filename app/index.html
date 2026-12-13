@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>md2gcode 2.0.0 · generador de PDF y G-code</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #faf9f8;
+            color: #1e1e1e;
+            line-height: 1.5;
+            padding: 1.25rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .app {
+            max-width: 720px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.03);
+            padding: 2rem 1.5rem 1.75rem;
+            margin: 1rem 0;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 650;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.3rem;
+        }
+
+        .version {
+            font-size: 0.9rem;
+            font-weight: 450;
+            color: #5f5f5f;
+            background: #efefed;
+            padding: 0.15rem 0.7rem;
+            border-radius: 30px;
+        }
+
+        .privacy {
+            font-size: 0.9rem;
+            color: #3d5a3d;
+            background: #edf4ed;
+            padding: 0.5rem 0.9rem;
+            border-radius: 12px;
+            margin: 0.75rem 0 1.5rem;
+            border-left: 3px solid #5a8f5a;
+        }
+
+        .limits {
+            font-size: 0.85rem;
+            color: #6b6b6b;
+            background: #f3f3f1;
+            padding: 0.45rem 0.9rem;
+            border-radius: 10px;
+            margin-bottom: 1.75rem;
+            border-left: 3px solid #b0b0a8;
+        }
+
+        .step {
+            margin-bottom: 1.6rem;
+        }
+
+        .step-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #222;
+        }
+
+        .step-label .num {
+            background: #222;
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .optional-tag {
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: #6f6f6f;
+            background: #f0f0ed;
+            padding: 0.1rem 0.55rem;
+            border-radius: 20px;
+            margin-left: 0.25rem;
+        }
+
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            font-size: 0.9rem;
+            padding: 0.6rem 0.5rem;
+            border: 1.5px dashed #d0d0cc;
+            border-radius: 14px;
+            background: #fcfcfa;
+            cursor: pointer;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: #e8e8e4;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #222;
+            cursor: pointer;
+            margin-right: 0.75rem;
+            transition: background 0.15s;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            background: #d8d8d2;
+        }
+
+        textarea {
+            width: 100%;
+            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+            font-size: 0.9rem;
+            padding: 1rem;
+            border: 1.5px solid #e2e1dd;
+            border-radius: 18px;
+            resize: vertical;
+            min-height: 160px;
+            background: #fefefc;
+            transition: border-color 0.15s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #222;
+        }
+
+        .font-link {
+            display: inline-block;
+            font-size: 0.85rem;
+            color: #1a4d8c;
+            text-decoration: none;
+            margin-top: 0.35rem;
+            border-bottom: 1px dotted #1a4d8c;
+        }
+
+        .font-link:hover {
+            color: #0e2e57;
+        }
+
+        .seed-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0 1.2rem;
+        }
+
+        .seed-row label {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .seed-row input {
+            width: 90px;
+            padding: 0.5rem 0.7rem;
+            font-size: 1rem;
+            border: 1.5px solid #e2e1dd;
+            border-radius: 14px;
+            background: #fefefc;
+            text-align: center;
+        }
+
+        .seed-row input:focus {
+            outline: none;
+            border-color: #222;
+        }
+
+        .seed-hint {
+            font-size: 0.8rem;
+            color: #6f6f6f;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        button {
+            flex: 1 1 180px;
+            padding: 0.85rem 1rem;
+            font-size: 1rem;
+            font-weight: 550;
+            border: none;
+            border-radius: 40px;
+            background: #222;
+            color: white;
+            cursor: pointer;
+            transition: background 0.15s, opacity 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        button.secondary {
+            background: #e8e8e4;
+            color: #1e1e1e;
+        }
+
+        button.secondary:hover {
+            background: #d8d8d2;
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            background: #aaa;
+        }
+
+        button.secondary:disabled {
+            background: #d0d0cc;
+            color: #888;
+        }
+
+        .status-area {
+            background: #f5f5f2;
+            border-radius: 16px;
+            padding: 0.9rem 1.2rem;
+            font-size: 0.9rem;
+            color: #3a3a3a;
+            margin: 1.2rem 0 0.5rem;
+            min-height: 3.2rem;
+            display: flex;
+            align-items: center;
+            border-left: 4px solid #b0b0a8;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .status-area.loading {
+            border-left-color: #d9a441;
+            background: #fef7e8;
+        }
+
+        .status-area.ready {
+            border-left-color: #3a8f3a;
+            background: #edf6ed;
+        }
+
+        .status-area.error {
+            border-left-color: #b34141;
+            background: #fdf0f0;
+            color: #7a2020;
+        }
+
+        .status-area.generating {
+            border-left-color: #4575b4;
+            background: #eef3fb;
+        }
+
+        .downloads {
+            margin-top: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .download-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            background: #f3f9f0;
+            padding: 0.65rem 1rem;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            border: 1px solid #d4e6d0;
+        }
+
+        .download-item a {
+            font-weight: 550;
+            color: #1a5a1a;
+            text-decoration: none;
+            border-bottom: 1px solid #1a5a1a;
+        }
+
+        .download-item a:hover {
+            color: #0d3a0d;
+        }
+
+        .download-item .file-name {
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #2d4d2d;
+            word-break: break-all;
+        }
+
+        .error-box {
+            background: #fdf0f0;
+            border: 1px solid #e0b0b0;
+            color: #7a2020;
+            padding: 0.8rem 1rem;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            margin: 0.8rem 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: monospace;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #6f6f6f;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+            justify-content: center;
+            border-top: 1px solid #e8e8e4;
+            padding-top: 1.5rem;
+        }
+
+        footer a {
+            color: #4a4a4a;
+            text-decoration: none;
+            border-bottom: 1px dotted #b0b0a8;
+        }
+
+        footer a:hover {
+            color: #1e1e1e;
+            border-bottom-color: #1e1e1e;
+        }
+
+        @media (max-width: 500px) {
+            .app {
+                padding: 1.5rem 1rem;
+            }
+
+            h1 {
+                font-size: 1.7rem;
+            }
+
+            .buttons button {
+                flex: 1 1 100%;
+            }
+        }
+
+        .file-hint {
+            font-size: 0.8rem;
+            color: #6f6f6f;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <h1>
+            md2gcode
+            <span class="version">2.0.0</span>
+        </h1>
+
+        <div class="privacy">
+            🔒 Todo corre en tu navegador. Tu letra no sale de tu computadora.
+        </div>
+
+        <div class="limits">
+            ⚠️ Las fórmulas LaTeX ($...$) no están disponibles en esta versión web (matplotlib no se carga).
+        </div>
+
+        <!-- Paso 1: letra -->
+        <div class="step">
+            <div class="step-label">
+                <span class="num">1</span> Tu letra <span class="optional-tag">opcional</span>
+            </div>
+            <input type="file" id="fontFile" accept=".json">
+            <div class="file-hint" id="fontFileName">Si no subes nada, se usa la tipografía incluida.</div>
+            <a class="font-link" href="https://github.com/MuseByXerphy/md2gcode-glyphs" target="_blank" rel="noopener">
+                Registrar mi propia letra ↗
+            </a>
+        </div>
+
+        <!-- Paso 2: documento -->
+        <div class="step">
+            <div class="step-label">
+                <span class="num">2</span> Tu documento
+            </div>
+            <textarea id="markdownInput" placeholder="Escribe o pega tu Markdown aquí..."># Hola, md2gcode
+
+Esto es una **prueba** de escritura.
+
+- Primer elemento
+- Segundo elemento
+
+> Un bloque de cita.
+
+Y un párrafo final.</textarea>
+            <div style="margin-top: 0.6rem;">
+                <input type="file" id="mdFile" accept=".md,.markdown,.txt">
+            </div>
+        </div>
+
+        <!-- Semilla -->
+        <div class="seed-row">
+            <label for="seedInput">Semilla</label>
+            <input type="number" id="seedInput" value="11" min="0" step="1">
+            <span class="seed-hint">Mismo número, mismo resultado.</span>
+        </div>
+
+        <!-- Botones -->
+        <div class="buttons">
+            <button id="btnPdf" disabled>📄 Generar PDF</button>
+            <button id="btnGcode" class="secondary" disabled>⚙️ Generar G-code</button>
+        </div>
+
+        <!-- Estado -->
+        <div id="status" class="status-area loading">
+            Cargando el programa, la primera vez tarda un poco…
+        </div>
+
+        <!-- Errores -->
+        <div id="errorBox" class="error-box hidden"></div>
+
+        <!-- Descargas -->
+        <div id="downloads" class="downloads"></div>
+
+        <!-- Pie -->
+        <footer>
+            <a href="https://musebyxerphy.github.io/md2gcode.html" target="_blank" rel="noopener">Proyecto</a>
+            <a href="https://github.com/MuseByXerphy/md2gcode" target="_blank" rel="noopener">Repositorio</a>
+            <a href="https://github.com/MuseByXerphy/md2gcode/issues" target="_blank" rel="noopener">Avisos</a>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+    <script>
+        (function() {
+            "use strict";
+
+            // ---- Configuración ----
+            const PYODIDE_CDN = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+            const ZIP_URL = "md2gcode-2.0.0.zip";
+
+            // ---- Referencias DOM ----
+            const fontFileInput = document.getElementById("fontFile");
+            const fontFileName = document.getElementById("fontFileName");
+            const mdFileInput = document.getElementById("mdFile");
+            const markdownInput = document.getElementById("markdownInput");
+            const seedInput = document.getElementById("seedInput");
+            const btnPdf = document.getElementById("btnPdf");
+            const btnGcode = document.getElementById("btnGcode");
+            const statusDiv = document.getElementById("status");
+            const errorBox = document.getElementById("errorBox");
+            const downloadsDiv = document.getElementById("downloads");
+
+            // ---- Estado global ----
+            let pyodide = null;
+            let fontData = null;        // Uint8Array si el usuario subió letra
+            let fontName = null;        // nombre del archivo subido (no se usa para el FS, usamos "mi_letra.json")
+            let isReady = false;
+            let isGenerating = false;
+
+            // ---- Utilidades de UI ----
+            function setStatus(msg, type) {
+                statusDiv.textContent = msg;
+                statusDiv.className = "status-area " + (type || "");
+            }
+
+            function showError(msg) {
+                errorBox.textContent = msg;
+                errorBox.classList.remove("hidden");
+            }
+
+            function clearError() {
+                errorBox.textContent = "";
+                errorBox.classList.add("hidden");
+            }
+
+            function clearDownloads() {
+                downloadsDiv.innerHTML = "";
+            }
+
+            function addDownloadLink(fileName, blob) {
+                const url = URL.createObjectURL(blob);
+                const item = document.createElement("div");
+                item.className = "download-item";
+                const nameSpan = document.createElement("span");
+                nameSpan.className = "file-name";
+                nameSpan.textContent = fileName;
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = fileName;
+                link.textContent = "Descargar";
+                item.appendChild(nameSpan);
+                item.appendChild(link);
+                downloadsDiv.appendChild(item);
+            }
+
+            function enableButtons(enabled) {
+                const can = enabled && !isGenerating;
+                btnPdf.disabled = !can;
+                btnGcode.disabled = !can;
+            }
+
+            // ---- Carga de archivos a Uint8Array ----
+            function readFileAsArrayBuffer(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(new Uint8Array(reader.result));
+                    reader.onerror = () => reject(new Error("Error al leer el archivo."));
+                    reader.readAsArrayBuffer(file);
+                });
+            }
+
+            function readFileAsText(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = () => reject(new Error("Error al leer el archivo."));
+                    reader.readAsText(file, "UTF-8");
+                });
+            }
+
+            // ---- Eventos de archivo ----
+            fontFileInput.addEventListener("change", async (e) => {
+                clearError();
+                const file = e.target.files[0];
+                if (!file) {
+                    fontData = null;
+                    fontName = null;
+                    fontFileName.textContent = "Si no subes nada, se usa la tipografía incluida.";
+                    return;
+                }
+                try {
+                    fontData = await readFileAsArrayBuffer(file);
+                    fontName = file.name;
+                    fontFileName.textContent = "✅ " + file.name + " (" + (file.size / 1024).toFixed(1) + " KB)";
+                } catch (err) {
+                    showError("No se pudo leer el archivo de letra: " + err.message);
+                    fontData = null;
+                    fontName = null;
+                    fontFileName.textContent = "Si no subes nada, se usa la tipografía incluida.";
+                }
+            });
+
+            mdFileInput.addEventListener("change", async (e) => {
+                clearError();
+                const file = e.target.files[0];
+                if (!file) return;
+                try {
+                    const text = await readFileAsText(file);
+                    markdownInput.value = text;
+                } catch (err) {
+                    showError("No se pudo leer el archivo Markdown: " + err.message);
+                }
+            });
+
+            // ---- Inicialización de Pyodide ----
+            async function initPyodide() {
+                try {
+                    setStatus("Cargando el programa, la primera vez tarda un poco…", "loading");
+                    pyodide = await loadPyodide({ indexURL: PYODIDE_CDN });
+
+                    // Cargar paquetes nativos con loadPackage
+                    setStatus("Cargando paquetes científicos (numpy, pillow)…", "loading");
+                    await pyodide.loadPackage(["numpy", "pillow"]);
+
+                    // Cargar micropip e instalar paquetes puros
+                    setStatus("Instalando dependencias adicionales…", "loading");
+                    await pyodide.loadPackage("micropip");
+                    const micropip = pyodide.pyimport("micropip");
+                    await micropip.install(["reportlab", "mistune", "pypdf", "hershey-fonts"]);
+
+                    // Descargar y descomprimir el paquete md2gcode
+                    setStatus("Descargando el paquete md2gcode…", "loading");
+                    const response = await fetch(ZIP_URL);
+                    if (!response.ok) {
+                        throw new Error("No se pudo descargar " + ZIP_URL + " (código " + response.status + "). Asegúrate de que el archivo está junto a esta página.");
+                    }
+                    const zipBuffer = await response.arrayBuffer();
+
+                    // unpackArchive descomprime en el directorio de trabajo actual
+                    await pyodide.unpackArchive(zipBuffer, "zip");
+
+                    // Verificar que el paquete se puede importar
+                    setStatus("Verificando el paquete…", "loading");
+                    pyodide.runPython(`
+import sys
+import os
+# Aseguramos que el directorio actual esté en el path
+if '' not in sys.path:
+    sys.path.insert(0, '')
+# Intentamos importar md2gcode
+import md2gcode
+from md2gcode.api import convert
+from md2gcode.jitter import HumanJitterConfig
+from md2gcode.pen import RealisticPDFWriter
+`);
+
+                    // Listo
+                    isReady = true;
+                    enableButtons(true);
+                    setStatus("Listo. Puedes generar tu PDF o G-code.", "ready");
+                } catch (err) {
+                    console.error("Error de inicialización:", err);
+                    setStatus("Error al cargar el programa.", "error");
+                    showError("No se pudo cargar el entorno de Python:\n" + (err.message || err));
+                    enableButtons(false);
+                }
+            }
+
+            // ---- Generación ----
+            async function generate(format) {
+                if (!isReady || isGenerating) return;
+                isGenerating = true;
+                enableButtons(false);
+                clearError();
+                clearDownloads();
+
+                try {
+                    // 1. Leer entrada del usuario
+                    const markdown = markdownInput.value.trim();
+                    if (!markdown) {
+                        throw new Error("El documento Markdown está vacío. Escribe o sube un archivo.");
+                    }
+                    const seed = parseInt(seedInput.value, 10);
+                    if (isNaN(seed) || seed < 0) {
+                        throw new Error("La semilla debe ser un número entero positivo.");
+                    }
+
+                    setStatus("Generando…", "generating");
+
+                    // 2. Preparar datos en Python
+                    // Escribimos el markdown en el FS virtual
+                    pyodide.FS.writeFile("entrada.md", new TextEncoder().encode(markdown));
+
+                    // Si hay letra, escribir mi_letra.json
+                    let fontKey = "sans";
+                    let fontPath = null;
+                    if (fontData) {
+                        pyodide.FS.writeFile("mi_letra.json", fontData);
+                        fontKey = "mi-letra";
+                        fontPath = "mi_letra.json";
+                    } else {
+                        // Eliminar si existía de antes
+                        try { pyodide.FS.unlink("mi_letra.json"); } catch (e) {}
+                    }
+
+                    // 3. Ejecutar Python
+                    // Pasamos los parámetros como variables globales de Python
+                    pyodide.globals.set("_seed", seed);
+                    pyodide.globals.set("_font_key", fontKey);
+                    pyodide.globals.set("_font_path", fontPath);
+                    pyodide.globals.set("_output_format", format);
+
+                    const pythonCode = `
+import os
+from md2gcode.api import convert
+from md2gcode.jitter import HumanJitterConfig
+from md2gcode.pen import RealisticPDFWriter
+
+# Limpiar directorio de salida anterior si existe
+if os.path.isdir("salida"):
+    import shutil
+    shutil.rmtree("salida")
+os.makedirs("salida", exist_ok=True)
+
+cfg = HumanJitterConfig(
+    seed=_seed,
+    jitter_amp=0.12,
+    jitter_freq=0.35,
+    baseline_amp=0.22,
+    slant_jitter=2.5,
+    size_jitter=0.035
+)
+
+kwargs = dict(
+    md_path="entrada.md",
+    font_key=_font_key,
+    output_dir="salida",
+    human_jitter=cfg,
+    output_format=_output_format,
+    font_path=_font_path,
+    blank_blocks=True,
+    ecuaciones_manuscritas=True,
+)
+
+if _output_format == "pdf":
+    kwargs["pdf_writer_cls"] = RealisticPDFWriter
+    kwargs["pdf_writer_kwargs"] = {"seed": _seed}
+
+# Ejecutar conversión
+result_paths = convert(**kwargs)
+
+# Devolver las rutas como lista de strings
+result_paths
+`;
+
+                    const resultProxy = await pyodide.runPythonAsync(pythonCode);
+                    // Convertir PyProxy a array JS
+                    const paths = resultProxy.toJs();
+                    resultProxy.destroy();
+
+                    if (!paths || paths.length === 0) {
+                        throw new Error("El programa no generó ningún archivo. Revisa que el Markdown sea válido.");
+                    }
+
+                    // 4. Leer los archivos generados y crear descargas
+                    for (const path of paths) {
+                        try {
+                            const content = pyodide.FS.readFile(path);
+                            // content es Uint8Array
+                            const fileName = path.split("/").pop() || path;
+                            const mime = fileName.endsWith(".pdf") ? "application/pdf" : "text/plain";
+                            const blob = new Blob([content], { type: mime });
+                            addDownloadLink(fileName, blob);
+                        } catch (readErr) {
+                            console.error("Error leyendo " + path, readErr);
+                        }
+                    }
+
+                    setStatus("Listo. Descarga tus archivos abajo.", "ready");
+                } catch (err) {
+                    console.error("Error de generación:", err);
+                    setStatus("Error al generar.", "error");
+                    showError(err.message || String(err));
+                } finally {
+                    isGenerating = false;
+                    enableButtons(true);
+                }
+            }
+
+            // ---- Eventos de botones ----
+            btnPdf.addEventListener("click", () => generate("pdf"));
+            btnGcode.addEventListener("click", () => generate("gcode"));
+
+            // ---- Iniciar carga al abrir la página ----
+            initPyodide();
+
+        })();
+    </script>
+</body>
+</html>
