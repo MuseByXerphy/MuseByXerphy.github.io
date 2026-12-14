@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cálculo Vectorial — Unidad 5: Integración múltiple</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false}
+  ]});"></script>
+<style>
+  @page { size: Letter; margin: 2cm 1.8cm; }
+  body { font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt;
+         line-height: 1.45; color: #111; max-width: 17cm; margin: 0 auto; }
+  h1 { font-size: 19pt; text-align: center; margin-bottom: 0.2em; }
+  h1 + p { text-align: center; color: #444; margin-top: 0; }
+  h2 { font-size: 14pt; border-bottom: 1.5px solid #333; padding-bottom: 0.15em;
+       margin-top: 1.4em; page-break-after: avoid; }
+  .katex-display { margin: 0.6em 0; }
+  li { margin: 0.3em 0; }
+</style>
+</head>
+<body>
+<h1>Cálculo Vectorial — Unidad 5: Integración múltiple</h1>
+<p>Investigación por tema, con un ejemplo resuelto en cada uno.</p>
+<h2>5.1 Cálculo de áreas e integrales dobles</h2>
+<ol>
+<li><strong>Qué es</strong></li>
+</ol>
+<p>La integral doble extiende el concepto de integral definida a funciones de dos variables $f(x,y)$ sobre una región plana $R$. Geométricamente, si $f(x,y) \geq 0$, representa el volumen del sólido bajo la superficie $z = f(x,y)$ y por encima de $R$. Cuando el integrando es $f(x,y) = 1$, la integral doble calcula exactamente el área de la región plana $R$.</p>
+<ol start="2">
+<li><strong>Fórmulas clave</strong></li>
+</ol>
+<ul>
+<li>Definición mediante sumas de Riemann:</li>
+</ul>
+$$\iint_R f(x,y)\,dA = \lim_{m,n \to \infty} \sum_{i=1}^{m} \sum_{j=1}^{n} f(x_{ij}^*, y_{ij}^*)\,\Delta A$$
+<ul>
+<li>Cálculo del área de una región plana $R$:</li>
+</ul>
+$$A(R) = \iint_R 1\,dA$$
+<ul>
+<li>Propiedad de linealidad:</li>
+</ul>
+$$\iint_R [\alpha f(x,y) + \beta g(x,y)]\,dA = \alpha \iint_R f(x,y)\,dA + \beta \iint_R g(x,y)\,dA$$
+<ol start="3">
+<li><strong>Ejemplo resuelto</strong></li>
+</ol>
+<p><strong>Enunciado:</strong> Calcule el área de la región $R$ acotada por las curvas $y = x^2$ y $y = 4$.</p>
+<p><strong>Paso 1:</strong> Determinar los puntos de intersección igualando ambas ecuaciones:</p>
+$$x^2 = 4 \implies x = \pm 2$$
+<p>Por lo tanto, la región está definida por $-2 \leq x \leq 2$ y $x^2 \leq y \leq 4$.</p>
+<p><strong>Paso 2:</strong> Plantear la integral doble para el área con $f(x,y) = 1$:</p>
+$$A = \int_{-2}^{2} \int_{x^2}^{4} 1\,dy\,dx$$
+<p><strong>Paso 3:</strong> Evaluar la integral interior respecto a $y$:</p>
+$$\int_{x^2}^{4} dy = [y]_{x^2}^{4} = 4 - x^2$$
+<p><strong>Paso 4:</strong> Evaluar la integral exterior respecto a $x$:</p>
+$$A = \int_{-2}^{2} (4 - x^2)\,dx = \left[4x - \frac{x^3}{3}\right]_{-2}^{2} = \left(8 - \frac{8}{3}\right) - \left(-8 + \frac{8}{3}\right) = \frac{16}{3} + \frac{16}{3} = \frac{32}{3}$$
+<p><strong>Resultado final: $A = \dfrac{32}{3}\ \text{u}^2$</strong></p>
+<h2>5.2 Integrales iteradas</h2>
+<ol>
+<li><strong>Qué es</strong></li>
+</ol>
+<p>Las integrales iteradas son el método práctico para evaluar integrales múltiples reduciéndolas a una secuencia de integrales simples de una variable. Consiste en integrar primero respecto a una variable manteniendo las demás como constantes, y luego integrar el resultado respecto a la siguiente variable. El Teorema de Fubini garantiza que el orden de integración puede intercambiarse si la función es continua en el dominio.</p>
+<ol start="2">
+<li><strong>Fórmulas clave</strong></li>
+</ol>
+<ul>
+<li>Teorema de Fubini sobre un rectángulo $R = [a,b] \times [c,d]$:</li>
+</ul>
+$$\iint_R f(x,y)\,dA = \int_a^b \int_c^d f(x,y)\,dy\,dx = \int_c^d \int_a^b f(x,y)\,dx\,dy$$
+<ul>
+<li>Factorización para integrandos separables $f(x,y) = g(x)h(y)$ en un rectángulo:</li>
+</ul>
+$$\iint_R g(x)h(y)\,dA = \left(\int_a^b g(x)\,dx\right)\left(\int_c^d h(y)\,dy\right)$$
+<ol start="3">
+<li><strong>Ejemplo resuelto</strong></li>
+</ol>
+<p><strong>Enunciado:</strong> Evalúe la integral iterada $\int_0^2 \int_1^3 (6x^2 y - 2x)\,dy\,dx$.</p>
+<p><strong>Paso 1:</strong> Integrar respecto a $y$ considerando a $x$ como constante:</p>
+$$\int_1^3 (6x^2 y - 2x)\,dy = [3x^2 y^2 - 2xy]_{y=1}^{y=3}$$
+<p><strong>Paso 2:</strong> Evaluar en los límites de $y$:</p>
+$$(3x^2(3)^2 - 2x(3)) - (3x^2(1)^2 - 2x(1)) = (27x^2 - 6x) - (3x^2 - 2x) = 24x^2 - 4x$$
+<p><strong>Paso 3:</strong> Integrar el resultado respecto a $x$ de $0$ a $2$:</p>
+$$\int_0^2 (24x^2 - 4x)\,dx = [8x^3 - 2x^2]_0^2 = (8(8) - 2(4)) - 0 = 64 - 8 = 56$$
+<p><strong>Resultado final: $56$</strong></p>
+<h2>5.3 Integral doble en coordenadas rectangulares</h2>
+<ol>
+<li><strong>Qué es</strong></li>
+</ol>
+<p>Permite evaluar integrales dobles sobre regiones generales no rectangulares en el plano $xy$ clasificándolas como regiones Tipo I (verticalmente simples) o Tipo II (horizontalmente simples). La elección adecuada del orden de integración ($dy\,dx$ o $dx\,dy$) es fundamental, ya que a menudo simplifica los límites o hace integrable una función que no tiene antiderivada elemental en el orden opuesto.</p>
+<ol start="2">
+<li><strong>Fórmulas clave</strong></li>
+</ol>
+<ul>
+<li>Región Tipo I ($a \leq x \leq b$, $g_1(x) \leq y \leq g_2(x)$):</li>
+</ul>
+$$\iint_D f(x,y)\,dA = \int_a^b \int_{g_1(x)}^{g_2(x)} f(x,y)\,dy\,dx$$
+<ul>
+<li>Región Tipo II ($c \leq y \leq d$, $h_1(y) \leq x \leq h_2(y)$):</li>
+</ul>
+$$\iint_D f(x,y)\,dA = \int_c^d \int_{h_1(y)}^{h_2(y)} f(x,y)\,dx\,dy$$
+<ol start="3">
+<li><strong>Ejemplo resuelto</strong></li>
+</ol>
+<p><strong>Enunciado:</strong> Calcule $\iint_D 2xy\,dA$, donde $D$ es la región triangular con vértices $(0,0)$, $(2,0)$ y $(2,4)$.</p>
+<p><strong>Paso 1:</strong> Definir las ecuaciones de las fronteras de $D$. La hipotenusa une $(0,0)$ con $(2,4)$, cuya pendiente es $m = \frac{4-0}{2-0} = 2$, dando la recta $y = 2x$. Como región Tipo I: $0 \leq x \leq 2$ y $0 \leq y \leq 2x$.</p>
+<p><strong>Paso 2:</strong> Plantear la integral iterada:</p>
+$$\iint_D 2xy\,dA = \int_0^2 \int_0^{2x} 2xy\,dy\,dx$$
+<p><strong>Paso 3:</strong> Resolver la integral interior respecto a $y$:</p>
+$$\int_0^{2x} 2xy\,dy = [xy^2]_{y=0}^{y=2x} = x(2x)^2 - 0 = 4x^3$$
+<p><strong>Paso 4:</strong> Resolver la integral exterior respecto a $x$:</p>
+$$\int_0^2 4x^3\,dx = [x^4]_0^2 = 2^4 - 0 = 16$$
+<p><strong>Resultado final: $16$</strong></p>
+<h2>5.4 Integral doble en coordenadas polares</h2>
+<ol>
+<li><strong>Qué es</strong></li>
+</ol>
+<p>Es el cambio de variable que transforma una integral doble del plano cartesiano $(x,y)$ al sistema polar $(r,\theta)$. Resulta indispensable cuando la región de integración tiene simetría circular (círculos, coronas, sectores) o cuando el integrando contiene la expresión $x^2 + y^2$. Al realizar la transformación, el diferencial de área incluye el factor jacobiano $r$.</p>
+<ol start="2">
+<li><strong>Fórmulas clave</strong></li>
+</ol>
+<ul>
+<li>Relaciones de transformación:</li>
+</ul>
+$$x = r\cos\theta, \quad y = r\sin\theta, \quad x^2 + y^2 = r^2$$
+<ul>
+<li>Diferencial de área polar:</li>
+</ul>
+$$dA = r\,dr\,d\theta$$
+<ul>
+<li>Integral doble en coordenadas polares sobre $R = \{(r,\theta) \mid \alpha \leq \theta \leq \beta,\ h_1(\theta) \leq r \leq h_2(\theta)\}$:</li>
+</ul>
+$$\iint_R f(x,y)\,dA = \int_\alpha^\beta \int_{h_1(\theta)}^{h_2(\theta)} f(r\cos\theta, r\sin\theta)\,r\,dr\,d\theta$$
+<ol start="3">
+<li><strong>Ejemplo resuelto</strong></li>
+</ol>
+<p><strong>Enunciado:</strong> Calcule el volumen del sólido limitado por el paraboloide $z = 9 - x^2 - y^2$ y el plano $xy$ ($z = 0$).</p>
+<p><strong>Paso 1:</strong> Hallar la proyección $R$ en el plano $xy$ haciendo $z = 0$:</p>
+$$9 - x^2 - y^2 = 0 \implies x^2 + y^2 = 9$$
+<p>Es un disco de radio $3$, por lo que en polares: $0 \leq r \leq 3$ y $0 \leq \theta \leq 2\pi$.</p>
+<p><strong>Paso 2:</strong> Expresar el volumen en coordenadas polares recordando $dA = r\,dr\,d\theta$:</p>
+$$V = \iint_R (9 - x^2 - y^2)\,dA = \int_0^{2\pi} \int_0^3 (9 - r^2)\,r\,dr\,d\theta = \int_0^{2\pi} \int_0^3 (9r - r^3)\,dr\,d\theta$$
+<p><strong>Paso 3:</strong> Evaluar la integral interior respecto a $r$:</p>
+$$\int_0^3 (9r - r^3)\,dr = \left[\frac{9}{2}r^2 - \frac{1}{4}r^4\right]_0^3 = \frac{81}{2} - \frac{81}{4} = \frac{81}{4}$$
+<p><strong>Paso 4:</strong> Evaluar la integral exterior respecto a $\theta$:</p>
+$$V = \int_0^{2\pi} \frac{81}{4}\,d\theta = \frac{81}{4}(2\pi) = \frac{81\pi}{2}$$
+<p><strong>Resultado final: $V = \dfrac{81\pi}{2}\ \text{u}^3$</strong></p>
+<h2>5.5 Integral triple en coordenadas rectangulares. Volumen</h2>
+<ol>
+<li><strong>Qué es</strong></li>
+</ol>
+<p>Extiende la integración a funciones de tres variables $f(x,y,z)$ definidas sobre una región sólida tridimensional $E$ en $\mathbb{R}^3$. Físicamente permite calcular la masa total de un cuerpo con densidad variable $\rho(x,y,z)$. Cuando el integrando es $f(x,y,z) = 1$, la integral triple proporciona el volumen del sólido $E$.</p>
+<ol start="2">
+<li><strong>Fórmulas clave</strong></li>
+</ol>
+<ul>
+<li>Integral triple iterada sobre una región $E$ proyectada en el plano $xy$:</li>
+</ul>
+$$\iiint_E f(x,y,z)\,dV = \iint_D \left[\int_{u_1(x,y)}^{u_2(x,y)} f(x,y,z)\,dz\right] dA$$
+<ul>
+<li>Volumen y masa de un sólido $E$:</li>
+</ul>
+$$V(E) = \iiint_E 1\,dV, \quad m = \iiint_E \rho(x,y,z)\,dV$$
+<ul>
+<li>Diferencial de volumen cartesiano:</li>
+</ul>
+$$dV = dz\,dy\,dx \quad (\text{en cualquiera de sus 6 permutaciones})$$
+<ol start="3">
+<li><strong>Ejemplo resuelto</strong></li>
+</ol>
+<p><strong>Enunciado:</strong> Calcule el volumen del tetraedro $E$ acotado por los planos coordenados $x = 0$, $y = 0$, $z = 0$ y el plano $2x + 3y + z = 6$.</p>
+<p><strong>Paso 1:</strong> Despejar $z$ para obtener los límites verticales: $0 \leq z \leq 6 - 2x - 3y$.</p>
+<p><strong>Paso 2:</strong> Proyectar el sólido sobre el plano $xy$ ($z = 0$), obteniendo la recta $2x + 3y = 6 \implies y = 2 - \frac{2}{3}x$. Cuando $y = 0$, $x = 3$. Así, $0 \leq x \leq 3$ y $0 \leq y \leq 2 - \frac{2}{3}x$.</p>
+<p><strong>Paso 3:</strong> Plantear e integrar respecto a $z$ y luego respecto a $y$:</p>
+$$V = \int_0^3 \int_0^{2-\frac{2}{3}x} \int_0^{6-2x-3y} dz\,dy\,dx = \int_0^3 \int_0^{2-\frac{2}{3}x} (6 - 2x - 3y)\,dy\,dx$$
+$$\int_0^{2-\frac{2}{3}x} (6 - 2x - 3y)\,dy = \left[(6-2x)y - \frac{3}{2}y^2\right]_0^{2-\frac{2}{3}x} = 3\left(2 - \frac{2}{3}x\right)^2 - \frac{3}{2}\left(2 - \frac{2}{3}x\right)^2 = \frac{3}{2}\left(2 - \frac{2}{3}x\right)^2$$
+<p><strong>Paso 4:</strong> Integrar respecto a $x$:</p>
+$$V = \frac{3}{2}\int_0^3 \left(2 - \frac{2}{3}x\right)^2 dx = \frac{3}{2}\left[\frac{\left(2 - \frac{2}{3}x\right)^3}{3 \cdot \left(-\frac{2}{3}\right)}\right]_0^3 = -\frac{3}{4}[0 - 8] = -\frac{3}{4}(-8) = 6$$
+<p><strong>Resultado final: $V = 6\ \text{u}^3$</strong></p>
+<h2>5.6 Integral triple en coordenadas cilíndricas y esféricas</h2>
+<ol>
+<li><strong>Qué es</strong></li>
+</ol>
+<p>Son sistemas de coordenadas curvilíneas en $\mathbb{R}^3$ que simplifican el cálculo de integrales triples cuando el dominio presenta simetría axial (cilindros, conos, paraboloides) o simetría central (esferas). El cambio de coordenadas transforma la geometría curva en cajas de límites constantes, incorporando el jacobiano correspondiente en el diferencial de volumen $dV$.</p>
+<ol start="2">
+<li><strong>Fórmulas clave</strong></li>
+</ol>
+<ul>
+<li>Coordenadas cilíndricas $(r, \theta, z)$:</li>
+</ul>
+$$x = r\cos\theta, \quad y = r\sin\theta, \quad z = z, \quad r^2 = x^2 + y^2, \quad dV = r\,dz\,dr\,d\theta$$
+<ul>
+<li>Coordenadas esféricas $(\rho, \varphi, \theta)$:</li>
+</ul>
+$$x = \rho\sin\varphi\cos\theta, \quad y = \rho\sin\varphi\sin\theta, \quad z = \rho\cos\varphi, \quad \rho^2 = x^2 + y^2 + z^2$$
+$$dV = \rho^2 \sin\varphi\,d\rho\,d\varphi\,d\theta \quad (0 \leq \varphi \leq \pi,\ 0 \leq \theta \leq 2\pi)$$
+<ol start="3">
+<li><strong>Ejemplo resuelto</strong></li>
+</ol>
+<p><strong>Enunciado:</strong> Utilice coordenadas esféricas para evaluar $\iiint_E (x^2 + y^2 + z^2)^{3/2}\,dV$, donde $E$ es la bola unitaria $x^2 + y^2 + z^2 \leq 1$.</p>
+<p><strong>Paso 1:</strong> Definir los límites de la bola unitaria en coordenadas esféricas: $0 \leq \rho \leq 1$, $0 \leq \varphi \leq \pi$, $0 \leq \theta \leq 2\pi$.</p>
+<p><strong>Paso 2:</strong> Sustituir $x^2 + y^2 + z^2 = \rho^2$ y $dV = \rho^2 \sin\varphi\,d\rho\,d\varphi\,d\theta$ en la integral:</p>
+$$\iiint_E (\rho^2)^{3/2} \rho^2 \sin\varphi\,d\rho\,d\varphi\,d\theta = \int_0^{2\pi} \int_0^{\pi} \int_0^1 \rho^5 \sin\varphi\,d\rho\,d\varphi\,d\theta$$
+<p><strong>Paso 3:</strong> Separar las tres integrales independientes:</p>
+$$\left(\int_0^{2\pi} d\theta\right)\left(\int_0^{\pi} \sin\varphi\,d\varphi\right)\left(\int_0^1 \rho^5\,d\rho\right)$$
+<p><strong>Paso 4:</strong> Calcular cada integral por separado y multiplicar:</p>
+$$(2\pi) \cdot [-\cos\varphi]_0^{\pi} \cdot \left[\frac{\rho^6}{6}\right]_0^1 = (2\pi)(2)\left(\frac{1}{6}\right) = \frac{2\pi}{3}$$
+<p><strong>Resultado final: $\dfrac{2\pi}{3}$</strong></p>
+<h2>5.7 Campos vectoriales</h2>
+<ol>
+<li><strong>Qué es</strong></li>
+</ol>
+<p>Un campo vectorial es una función $\mathbf{F}$ que asigna a cada punto $(x,y)$ en $\mathbb{R}^2$ o $(x,y,z)$ en $\mathbb{R}^3$ un vector $\mathbf{F}(x,y,z)$. Representan magnitudes físicas distribuidas en el espacio como velocidades de fluidos, campos gravitatorios o electromagnéticos. Un campo se denomina conservativo si es el gradiente de una función escalar $\varphi$ llamada función potencial.</p>
+<ol start="2">
+<li><strong>Fórmulas clave</strong></li>
+</ol>
+<ul>
+<li>Campo vectorial en $\mathbb{R}^3$:</li>
+</ul>
+$$\mathbf{F}(x,y,z) = P(x,y,z)\,\mathbf{i} + Q(x,y,z)\,\mathbf{j} + R(x,y,z)\,\mathbf{k}$$
+<ul>
+<li>Campo conservativo y función potencial $\varphi$:</li>
+</ul>
+$$\mathbf{F} = \nabla\varphi = \frac{\partial\varphi}{\partial x}\,\mathbf{i} + \frac{\partial\varphi}{\partial y}\,\mathbf{j} + \frac{\partial\varphi}{\partial z}\,\mathbf{k}$$
+<ul>
+<li>Criterio de campo conservativo en $\mathbb{R}^2$ (dominio simplemente conexo):</li>
+</ul>
+$$\frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x}$$
+<ol start="3">
+<li><strong>Ejemplo resuelto</strong></li>
+</ol>
+<p><strong>Enunciado:</strong> Determine si $\mathbf{F}(x,y) = (2xy + 3)\,\mathbf{i} + (x^2 - 4y)\,\mathbf{j}$ es conservativo y, de serlo, encuentre su función potencial $\varphi(x,y)$.</p>
+<p><strong>Paso 1:</strong> Identificar $P(x,y) = 2xy + 3$ y $Q(x,y) = x^2 - 4y$, y verificar sus derivadas parciales cruzadas:</p>
+$$\frac{\partial P}{\partial y} = 2x, \quad \frac{\partial Q}{\partial x} = 2x$$
+<p>Como $\frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x}$ en todo $\mathbb{R}^2$, el campo sí es conservativo.</p>
+<p><strong>Paso 2:</strong> Integrar $P = \frac{\partial\varphi}{\partial x}$ respecto a $x$:</p>
+$$\varphi(x,y) = \int (2xy + 3)\,dx = x^2 y + 3x + g(y)$$
+<p><strong>Paso 3:</strong> Derivar $\varphi(x,y)$ respecto a $y$ e igualar a $Q(x,y)$:</p>
+$$\frac{\partial\varphi}{\partial y} = x^2 + g'(y) = x^2 - 4y \implies g'(y) = -4y$$
+<p><strong>Paso 4:</strong> Integrar $g'(y)$ respecto a $y$:</p>
+$$g(y) = \int -4y\,dy = -2y^2 + C$$
+<p><strong>Resultado final: $\varphi(x,y) = x^2 y + 3x - 2y^2 + C$</strong></p>
+<h2>5.8 La integral de línea</h2>
+<ol>
+<li><strong>Qué es</strong></li>
+</ol>
+<p>La integral de línea permite integrar una función escalar o un campo vectorial a lo largo de una curva $C$ en el plano o en el espacio, parametrizada por $\mathbf{r}(t)$. En física, la integral de línea de un campo de fuerzas $\mathbf{F}$ sobre una trayectoria $C$ calcula el trabajo total realizado por el campo al desplazar una partícula a lo largo de dicha curva.</p>
+<ol start="2">
+<li><strong>Fórmulas clave</strong></li>
+</ol>
+<ul>
+<li>Integral de línea de un campo escalar $f$ respecto a la longitud de arco $ds$:</li>
+</ul>
+$$\int_C f(x,y,z)\,ds = \int_a^b f(\mathbf{r}(t))\,\|\mathbf{r}'(t)\|\,dt$$
+<ul>
+<li>Integral de línea de un campo vectorial $\mathbf{F}$ (Trabajo):</li>
+</ul>
+$$W = \int_C \mathbf{F} \cdot d\mathbf{r} = \int_a^b \mathbf{F}(\mathbf{r}(t)) \cdot \mathbf{r}'(t)\,dt = \int_C P\,dx + Q\,dy + R\,dz$$
+<ul>
+<li>Teorema Fundamental de las Integrales de Línea (si $\mathbf{F} = \nabla\varphi$):</li>
+</ul>
+$$\int_C \nabla\varphi \cdot d\mathbf{r} = \varphi(\mathbf{r}(b)) - \varphi(\mathbf{r}(a))$$
+<ol start="3">
+<li><strong>Ejemplo resuelto</strong></li>
+</ol>
+<p><strong>Enunciado:</strong> Calcule el trabajo realizado por el campo $\mathbf{F}(x,y) = y\,\mathbf{i} + x^2\,\mathbf{j}$ al mover una partícula a lo largo de la parábola $y = x^2$ desde $(0,0)$ hasta $(2,4)$.</p>
+<p><strong>Paso 1:</strong> Parametrizar la curva $C$ tomando $x = t$:</p>
+$$\mathbf{r}(t) = \langle t, t^2 \rangle, \quad 0 \leq t \leq 2$$
+<p><strong>Paso 2:</strong> Calcular el vector tangente $\mathbf{r}'(t)$ y evaluar $\mathbf{F}(\mathbf{r}(t))$:</p>
+$$\mathbf{r}'(t) = \langle 1, 2t \rangle, \quad \mathbf{F}(\mathbf{r}(t)) = \langle t^2, t^2 \rangle$$
+<p><strong>Paso 3:</strong> Calcular el producto punto $\mathbf{F}(\mathbf{r}(t)) \cdot \mathbf{r}'(t)$:</p>
+$$\mathbf{F}(\mathbf{r}(t)) \cdot \mathbf{r}'(t) = (t^2)(1) + (t^2)(2t) = t^2 + 2t^3$$
+<p><strong>Paso 4:</strong> Integrar desde $t = 0$ hasta $t = 2$:</p>
+$$W = \int_0^2 (t^2 + 2t^3)\,dt = \left[\frac{t^3}{3} + \frac{t^4}{2}\right]_0^2 = \frac{8}{3} + \frac{16}{2} = \frac{8}{3} + 8 = \frac{32}{3}$$
+<p><strong>Resultado final: $W = \dfrac{32}{3}$</strong></p>
+<h2>5.9 Divergencia, rotacional, interpretación geométrica y física</h2>
+<ol>
+<li><strong>Qué es</strong></li>
+</ol>
+<p>Son dos operadores diferenciales fundamentales definidos mediante el operador nabla ($\nabla$) aplicados a un campo vectorial $\mathbf{F}$ en $\mathbb{R}^3$. La divergencia ($\nabla \cdot \mathbf{F}$) es un escalar que mide la tasa neta de expansión o compresión de un fluido por unidad de volumen en un punto (fuentes o sumideros). El rotacional ($\nabla \times \mathbf{F}$) es un vector que mide la tendencia del campo a inducir rotación o giro alrededor de un punto (vorticidad).</p>
+<ol start="2">
+<li><strong>Fórmulas clave</strong></li>
+</ol>
+<ul>
+<li>Operador nabla:</li>
+</ul>
+$$\nabla = \frac{\partial}{\partial x}\,\mathbf{i} + \frac{\partial}{\partial y}\,\mathbf{j} + \frac{\partial}{\partial z}\,\mathbf{k}$$
+<ul>
+<li>Divergencia de $\mathbf{F} = P\,\mathbf{i} + Q\,\mathbf{j} + R\,\mathbf{k}$:</li>
+</ul>
+$$\operatorname{div} \mathbf{F} = \nabla \cdot \mathbf{F} = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}$$
+<ul>
+<li>Rotacional de $\mathbf{F} = P\,\mathbf{i} + Q\,\mathbf{j} + R\,\mathbf{k}$:</li>
+</ul>
+$$\operatorname{rot} \mathbf{F} = \nabla \times \mathbf{F} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ P & Q & R \end{vmatrix} = \left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}\right)\mathbf{i} - \left(\frac{\partial R}{\partial x} - \frac{\partial P}{\partial z}\right)\mathbf{j} + \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\mathbf{k}$$
+<ol start="3">
+<li><strong>Ejemplo resuelto</strong></li>
+</ol>
+<p><strong>Enunciado:</strong> Calcule la divergencia y el rotacional del campo vectorial $\mathbf{F}(x,y,z) = x^2 y\,\mathbf{i} + y z^2\,\mathbf{j} + x z\,\mathbf{k}$ en el punto $(1,2,3)$.</p>
+<p><strong>Paso 1:</strong> Calcular la divergencia derivando cada componente respecto a su variable correspondiente:</p>
+$$\nabla \cdot \mathbf{F} = \frac{\partial}{\partial x}(x^2 y) + \frac{\partial}{\partial y}(y z^2) + \frac{\partial}{\partial z}(x z) = 2xy + z^2 + x$$
+<p><strong>Paso 2:</strong> Evaluar la divergencia en el punto $(1,2,3)$:</p>
+$$\nabla \cdot \mathbf{F}(1,2,3) = 2(1)(2) + 3^2 + 1 = 4 + 9 + 1 = 14$$
+<p><strong>Paso 3:</strong> Calcular el rotacional mediante el determinante:</p>
+$$\nabla \times \mathbf{F} = \left(\frac{\partial(xz)}{\partial y} - \frac{\partial(yz^2)}{\partial z}\right)\mathbf{i} - \left(\frac{\partial(xz)}{\partial x} - \frac{\partial(x^2 y)}{\partial z}\right)\mathbf{j} + \left(\frac{\partial(yz^2)}{\partial x} - \frac{\partial(x^2 y)}{\partial y}\right)\mathbf{k}$$
+$$\nabla \times \mathbf{F} = (0 - 2yz)\,\mathbf{i} - (z - 0)\,\mathbf{j} + (0 - x^2)\,\mathbf{k} = -2yz\,\mathbf{i} - z\,\mathbf{j} - x^2\,\mathbf{k}$$
+<p><strong>Paso 4:</strong> Evaluar el rotacional en el punto $(1,2,3)$:</p>
+$$\nabla \times \mathbf{F}(1,2,3) = -2(2)(3)\,\mathbf{i} - 3\,\mathbf{j} - (1)^2\,\mathbf{k} = -12\,\mathbf{i} - 3\,\mathbf{j} - \mathbf{k}$$
+<p><strong>Resultado final: $\operatorname{div} \mathbf{F}(1,2,3) = 14$, $\operatorname{rot} \mathbf{F}(1,2,3) = \langle -12, -3, -1 \rangle$</strong></p>
+<h2>5.10 Teoremas de integrales. Aplicaciones</h2>
+<ol>
+<li><strong>Qué es</strong></li>
+</ol>
+<p>Los tres grandes teoremas del cálculo vectorial (Green, Stokes y Gauss) generalizan el Teorema Fundamental del Cálculo a dimensiones superiores. Establecen que la integral de un operador diferencial sobre una región (plana, superficie o volumen) es igual a la integral del campo original sobre la frontera de dicha región. Tienen aplicaciones directas en dinámica de fluidos (flujo y circulación) y electromagnetismo (leyes de Maxwell).</p>
+<ol start="2">
+<li><strong>Fórmulas clave</strong></li>
+</ol>
+<ul>
+<li>Teorema de Green (región plana $D$ con frontera cerrada positiva $C$):</li>
+</ul>
+$$\oint_C P\,dx + Q\,dy = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) dA$$
+<ul>
+<li>Teorema de Stokes (superficie orientada $S$ con frontera $C$):</li>
+</ul>
+$$\oint_C \mathbf{F} \cdot d\mathbf{r} = \iint_S (\nabla \times \mathbf{F}) \cdot d\mathbf{S}$$
+<ul>
+<li>Teorema de la Divergencia de Gauss (sólido $E$ acotado por la superficie cerrada $S$):</li>
+</ul>
+$$\iint_S \mathbf{F} \cdot d\mathbf{S} = \iiint_E (\nabla \cdot \mathbf{F})\,dV$$
+<ol start="3">
+<li><strong>Ejemplo resuelto</strong></li>
+</ol>
+<p><strong>Enunciado:</strong> Use el Teorema de la Divergencia para calcular el flujo $\iint_S \mathbf{F} \cdot d\mathbf{S}$ del campo $\mathbf{F}(x,y,z) = 3x\,\mathbf{i} + 2y\,\mathbf{j} + 5z\,\mathbf{k}$ a través de la superficie cerrada $S$ del cilindro $x^2 + y^2 \leq 4$ limitado por $z = 0$ y $z = 3$.</p>
+<p><strong>Paso 1:</strong> Calcular la divergencia del campo $\mathbf{F}$:</p>
+$$\nabla \cdot \mathbf{F} = \frac{\partial(3x)}{\partial x} + \frac{\partial(2y)}{\partial y} + \frac{\partial(5z)}{\partial z} = 3 + 2 + 5 = 10$$
+<p><strong>Paso 2:</strong> Aplicar el Teorema de la Divergencia para transformar la integral de superficie en una integral triple sobre el cilindro sólido $E$:</p>
+$$\iint_S \mathbf{F} \cdot d\mathbf{S} = \iiint_E 10\,dV = 10 \iiint_E dV = 10 \cdot \text{Volumen}(E)$$
+<p><strong>Paso 3:</strong> Calcular el volumen del cilindro de radio $r = 2$ y altura $h = 3$ (o integrar en cilíndricas):</p>
+$$\text{Volumen}(E) = \pi r^2 h = \pi (2)^2 (3) = 12\pi$$
+<p><strong>Paso 4:</strong> Multiplicar por el valor constante de la divergencia:</p>
+$$\text{Flujo} = 10(12\pi) = 120\pi$$
+<p><strong>Resultado final: $120\pi$</strong></p>
+<h2>Referencias</h2>
+<ul>
+<li>Leithold, L. (2009). <em>El Cálculo</em> (7.ª ed.). Oxford University Press.</li>
+<li>Stewart, J. (2013). <em>Cálculo de varias variables: Trascendentes tempranas</em> (7.ª ed.). Cengage Learning.</li>
+</ul>
+
+</body>
+</html>
