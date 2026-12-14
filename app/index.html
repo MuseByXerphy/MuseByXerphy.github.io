@@ -553,7 +553,7 @@ Y un párrafo final.</textarea>
 
         <!-- Estado -->
         <div id="status" class="status-area loading">
-            Cargando el programa, la primera vez tarda un poco…
+            Cargando el programa, la primera vez tarda un poco...
         </div>
 
         <!-- Errores -->
@@ -767,15 +767,15 @@ Y un párrafo final.</textarea>
             // ---- Inicialización de Pyodide ----
             async function initPyodide() {
                 try {
-                    setStatus("Cargando el programa, la primera vez tarda un poco…", "loading");
+                    setStatus("Cargando el programa, la primera vez tarda un poco...", "loading");
                     pyodide = await loadPyodide({ indexURL: PYODIDE_CDN });
 
                     // Cargar paquetes nativos con loadPackage
-                    setStatus("Cargando paquetes científicos (numpy, pillow)…", "loading");
+                    setStatus("Cargando paquetes científicos (numpy, pillow)...", "loading");
                     await pyodide.loadPackage(["numpy", "pillow"]);
 
                     // Cargar micropip e instalar paquetes puros
-                    setStatus("Instalando dependencias adicionales…", "loading");
+                    setStatus("Instalando dependencias adicionales...", "loading");
                     await pyodide.loadPackage("micropip");
                     const micropip = pyodide.pyimport("micropip");
 
@@ -793,7 +793,7 @@ Y un párrafo final.</textarea>
                     ]);
 
                     // Descargar y descomprimir el paquete md2gcode
-                    setStatus("Descargando el paquete md2gcode…", "loading");
+                    setStatus("Descargando el paquete md2gcode...", "loading");
                     const response = await fetch(ZIP_URL);
                     if (!response.ok) {
                         throw new Error("No se pudo descargar " + ZIP_URL + " (código " + response.status + "). Asegúrate de que el archivo está junto a esta página.");
@@ -804,7 +804,7 @@ Y un párrafo final.</textarea>
                     await pyodide.unpackArchive(zipBuffer, "zip");
 
                     // Verificar que el paquete se puede importar
-                    setStatus("Verificando el paquete…", "loading");
+                    setStatus("Verificando el paquete...", "loading");
                     pyodide.runPython(`
 import sys
 import os
@@ -849,7 +849,7 @@ from md2gcode.pen import RealisticPDFWriter
                         throw new Error("La semilla debe ser un número entero positivo.");
                     }
 
-                    setStatus("Generando…", "generating");
+                    setStatus("Generando...", "generating");
 
                     // 2. Preparar datos en Python
                     // Escribimos el markdown en el FS virtual
