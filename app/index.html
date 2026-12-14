@@ -499,11 +499,11 @@
         </div>
 
         <div class="privacy">
-            🔒 Todo corre en tu navegador. Tu letra no sale de tu computadora.
+            Todo corre en tu navegador. Tu letra no sale de tu computadora.
         </div>
 
         <div class="limits">
-            ⚠️ Las fórmulas LaTeX ($...$) no están disponibles en esta versión web (matplotlib no se carga).
+            Las fórmulas LaTeX ($...$) no están disponibles en esta versión web (matplotlib no se carga).
         </div>
 
         <!-- Paso 1: letra -->
@@ -547,8 +547,8 @@ Y un párrafo final.</textarea>
 
         <!-- Botones -->
         <div class="buttons">
-            <button id="btnPdf" disabled>📄 Generar PDF</button>
-            <button id="btnGcode" class="secondary" disabled>⚙️ Generar G-code</button>
+            <button id="btnPdf" disabled>Generar PDF</button>
+            <button id="btnGcode" class="secondary" disabled>⚙Generar G-code</button>
         </div>
 
         <!-- Estado -->
@@ -574,10 +574,10 @@ Y un párrafo final.</textarea>
                     <p><strong>Descarga la plantilla.</strong> Imprime estas hojas y escribe en ellas.</p>
                     <div class="template-links">
                         <a href="plantilla-alfabeto.pdf" download>
-                            📄 Plantilla del alfabeto completo (PDF, 3 hojas)
+                            Plantilla del alfabeto completo (PDF, 3 hojas)
                         </a>
                         <a href="plantilla-alfabeto.json" download>
-                            🗂️ plantilla-alfabeto.json
+                            plantilla-alfabeto.json
                         </a>
                     </div>
                     <p class="note">
@@ -613,7 +613,7 @@ Y un párrafo final.</textarea>
                     </p>
                     <div class="template-links" style="margin-top:0.5rem;">
                         <a href="https://github.com/MuseByXerphy/md2gcode-glyphs" target="_blank" rel="noopener">
-                            🧰 Expansor de glifos (GitHub) ↗
+                            Expansor de glifos (GitHub) ↗
                         </a>
                     </div>
                     <p class="honesty">
@@ -743,7 +743,7 @@ Y un párrafo final.</textarea>
                 try {
                     fontData = await readFileAsArrayBuffer(file);
                     fontName = file.name;
-                    fontFileName.textContent = "✅ " + file.name + " (" + (file.size / 1024).toFixed(1) + " KB)";
+                    fontFileName.textContent = "" + file.name + " (" + (file.size / 1024).toFixed(1) + " KB)";
                 } catch (err) {
                     showError("No se pudo leer el archivo de letra: " + err.message);
                     fontData = null;
