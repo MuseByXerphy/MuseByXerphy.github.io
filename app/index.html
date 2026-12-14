@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>md2gcode 2.0.0 · generador de PDF y G-code</title>
+    <title>md2gcode 2.1.0 · generador de PDF y G-code</title>
     <style>
         * {
             box-sizing: border-box;
@@ -491,7 +491,7 @@
     <div class="app">
         <h1>
             md2gcode
-            <span class="version">2.0.0</span>
+            <span class="version">2.1.0</span>
         </h1>
 
         <div class="claim">
@@ -648,7 +648,7 @@ Y un párrafo final.</textarea>
 
             // ---- Configuración ----
             const PYODIDE_CDN = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
-            const ZIP_URL = "md2gcode-2.0.0.zip";
+            const ZIP_URL = "md2gcode-2.1.0.zip";
 
             // ---- Referencias DOM ----
             const fontFileInput = document.getElementById("fontFile");
@@ -787,9 +787,9 @@ Y un párrafo final.</textarea>
                     // incompatibles con Python 3.12 / pillow 10.2.0.
                     await micropip.install([
                         "reportlab==4.2.5",
-                        "mistune",
-                        "pypdf",
-                        "hershey-fonts"
+                        "mistune==3.0.2",
+                        "pypdf==4.2.0",
+                        "hershey-fonts==2.1.0"
                     ]);
 
                     // Descargar y descomprimir el paquete md2gcode
@@ -887,6 +887,7 @@ if os.path.isdir("salida"):
 os.makedirs("salida", exist_ok=True)
 
 cfg = HumanJitterConfig(
+    enabled=True,
     seed=_seed,
     jitter_amp=0.12,
     jitter_freq=0.35,
@@ -972,6 +973,5 @@ result_paths = convert(**kwargs)
 
         })();
     </script>
-<script data-goatcounter="https://musebyxerphy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
